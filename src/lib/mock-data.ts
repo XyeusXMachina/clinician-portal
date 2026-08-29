@@ -1,4 +1,8 @@
-import type { FacialTaskType, ReferralCase } from "./types";
+import type {
+  AssessmentSummary,
+  FacialTaskType,
+  ReferralCase,
+} from "./types";
 
 /**
  * Phase 1 mock data — mirrors the mobile app's own MockScreeningService
@@ -109,6 +113,7 @@ export const referralCases: ReferralCase[] = [
       notes:
         "Consistent with the system's classification. Referred to neurology for urgent evaluation; patient advised to seek emergency care given accompanying reported symptoms.",
       recommendation: "confirm_and_notify",
+      concordantWithSystem: true,
       respondedAt: "2026-08-27T15:20:00+08:00",
     },
   },
@@ -143,11 +148,120 @@ export const referralCases: ReferralCase[] = [
       notes:
         "Capture quality was borderline for the mouth-movement task. Recommend an in-person exam before ruling on classification.",
       recommendation: "request_in_person_exam",
+      concordantWithSystem: false,
       respondedAt: "2026-08-25T16:05:00+08:00",
+    },
+  },
+  {
+    caseId: "case-1005",
+    assessmentId: "assessment-1005",
+    status: "reviewed",
+    forwardedAt: "2026-08-22T08:15:00+08:00",
+    patient: {
+      patientId: "patient-1042",
+      anonymizedId: "PX-1042",
+      ageRange: "45-54",
+      linkedClinicianId: "clinician-1",
+    },
+    assessment: {
+      assessmentId: "assessment-1005",
+      patientId: "patient-1042",
+      capturedAt: "2026-08-22T08:12:00+08:00",
+      phase1Result: "suspected",
+      phase1Confidence: 0.72,
+      guidedTaskCaptures: guidedTasks("Forehead"),
+      classificationResult: {
+        resultId: "result-1005",
+        phase2Result: "likely_peripheral",
+        confidenceScore: 0.7,
+        gradcamUrl: "",
+      },
+    },
+    response: {
+      responseId: "response-1005",
+      caseId: "case-1005",
+      notes:
+        "Presentation consistent with early Bell's palsy. Started on oral corticosteroids, follow-up in two weeks.",
+      recommendation: "confirm_and_notify",
+      concordantWithSystem: true,
+      respondedAt: "2026-08-22T11:40:00+08:00",
+    },
+  },
+  {
+    caseId: "case-0998",
+    assessmentId: "assessment-0998",
+    status: "reviewed",
+    forwardedAt: "2026-08-19T13:50:00+08:00",
+    patient: {
+      patientId: "patient-0998",
+      anonymizedId: "PX-0998",
+      ageRange: "55-64",
+      linkedClinicianId: "clinician-1",
+    },
+    assessment: {
+      assessmentId: "assessment-0998",
+      patientId: "patient-0998",
+      capturedAt: "2026-08-19T13:48:00+08:00",
+      phase1Result: "suspected",
+      phase1Confidence: 0.83,
+      guidedTaskCaptures: guidedTasks("Eyes"),
+      classificationResult: {
+        resultId: "result-0998",
+        phase2Result: "possible_central",
+        confidenceScore: 0.69,
+        gradcamUrl: "",
+      },
+    },
+    response: {
+      responseId: "response-0998",
+      caseId: "case-0998",
+      notes:
+        "On exam, forehead sparing was less clear-cut than the attention map suggested. Treated as peripheral pending follow-up; flagged for the model-development team as a reference case.",
+      recommendation: "flag_inconclusive",
+      concordantWithSystem: false,
+      respondedAt: "2026-08-19T17:30:00+08:00",
     },
   },
 ];
 
+/**
+ * Past-assessment summaries per patient, excluding whatever assessment is
+ * the subject of the current case (the case detail page already shows
+ * that one in full). Only a couple of demo patients have history — most
+ * mock patients are first-time screenings.
+ */
+export const patientHistory: Record<string, AssessmentSummary[]> = {
+  "patient-1042": [
+    {
+      assessmentId: "assessment-0961",
+      capturedAt: "2026-07-30T09:00:00+08:00",
+      phase1Result: "healthy",
+    },
+    {
+      assessmentId: "assessment-1005",
+      capturedAt: "2026-08-22T08:12:00+08:00",
+      phase1Result: "suspected",
+      phase2Result: "likely_peripheral",
+    },
+  ],
+  "patient-1038": [
+    {
+      assessmentId: "assessment-0930",
+      capturedAt: "2026-07-15T18:20:00+08:00",
+      phase1Result: "healthy",
+    },
+  ],
+};
+
 export function getCaseById(caseId: string): ReferralCase | undefined {
   return referralCases.find((c) => c.caseId === caseId);
+}
+
+export function getPatientHistory(
+  patientId: string,
+  excludeAssessmentId?: string,
+): AssessmentSummary[] {
+  return (patientHistory[patientId] ?? []).filter(
+    (a) => a.assessmentId !== excludeAssessmentId,
+  );
 }

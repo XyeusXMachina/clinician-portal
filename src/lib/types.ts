@@ -77,7 +77,30 @@ export interface ClinicianResponse {
   caseId: string;
   notes: string;
   recommendation: ClinicianRecommendation;
+  /**
+   * Whether the clinician's own assessment matches the system's Phase 2
+   * classification for this case. This is exactly what the thesis's
+   * Equation 5 (Concordance Rate) compares — N(agree) / N(total forwarded
+   * cases reviewed) — so it's tracked as its own field rather than
+   * inferred from `recommendation`, which answers a different question
+   * (what happens next, not whether the classification was correct).
+   */
+  concordantWithSystem: boolean;
   respondedAt: string;
+}
+
+/**
+ * Lightweight past-assessment record for a patient's history view —
+ * summarizes an assessment without the full evidence/capture payload,
+ * since the history panel only needs to show the outcome trend. The
+ * thesis's ER diagram (Figure 8) models one patient to many assessments;
+ * this is that relationship read back out for display.
+ */
+export interface AssessmentSummary {
+  assessmentId: string;
+  capturedAt: string;
+  phase1Result: Phase1Result;
+  phase2Result?: Phase2Result;
 }
 
 export interface ReferralCase {

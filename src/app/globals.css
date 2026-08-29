@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/*
+ * Class-based dark mode (a manual toggle, not just prefers-color-scheme —
+ * see ThemeToggle) rather than Tailwind v4's default media-query variant.
+ * Clinicians reviewing cases at odd hours are exactly the kind of user
+ * who wants to control this themselves rather than inherit whatever their
+ * OS/browser happens to be set to.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,15 +21,33 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Printable case summary (see PrintButton / .print-only in case detail):
+   hide normal chrome, show only the print-only summary, strip color/shadow
+   chrome that wastes toner and doesn't help on paper. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+.print-only {
+  display: none;
 }

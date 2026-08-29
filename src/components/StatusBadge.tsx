@@ -12,8 +12,8 @@ export function ClassificationBadge({ result }: { result: Phase2Result }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${
         isCentral
-          ? "bg-red-50 text-red-700 ring-1 ring-inset ring-red-200"
-          : "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200"
+          ? "bg-red-50 text-red-700 ring-1 ring-inset ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900"
+          : "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200 dark:bg-teal-950/40 dark:text-teal-300 dark:ring-teal-900"
       }`}
     >
       <span
@@ -32,8 +32,8 @@ export function CaseStatusBadge({ status }: { status: CaseStatus }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${
         isPending
-          ? "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200"
-          : "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200"
+          ? "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-900"
+          : "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700"
       }`}
     >
       {isPending ? "Pending Review" : "Reviewed"}
